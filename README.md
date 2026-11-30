@@ -1,73 +1,35 @@
 # Packages
 
-A collection of open-source research and teaching packages in **R, Python,
-and related computational tools**.
+A collection of open-source research and teaching packages in R, Python, and related computational tools.
 
-## Featured R package: `cgdgarch`
+## Featured R package — cgdgarch
 
-[`cgdgarch`](R/cgdgarch/) implements **penalized ARCH/GARCH estimation
-using coordinate gradient descent (CGD)** for sparse volatility modelling
-in R. It supports penalized lag selection, tuning and solution-path
-visualization, diagnostics, and Gaussian conditional risk calculations.
+`cgdgarch` fits sparse univariate ARCH and GARCH models by coordinate gradient descent. It supports six penalties, automatic regularization grids, rolling-origin cross-validation, model diagnostics, and Gaussian conditional Value-at-Risk forecasts and backtests.
 
-**Latest documented version: `0.1.14`** · **GPL-3** ·
-**R ≥ 4.1.0** · **Rcpp / C++17**
+**Latest local source release** `0.1.21` · **License** GPL-3 · **Requires** R 4.1.0 or later, Rcpp, and a C++17 toolchain for source installation.
 
-### What's new in `cgdgarch` 0.1.14?
+[Read the cgdgarch guide and worked examples](R/cgdgarch/cgdgarch_README.md)
 
-- Better information-criterion plots: legend colours and line types agree
-  with AIC, BIC, Hannan–Quinn, and optional Shibata curves.
-- Improved coefficient solution-path plots with `lambda` or
-  `log(lambda)` on the horizontal axis.
-- BIC-selected lambda reference lines and the option to hide the
-  unpenalized intercept from coefficient-path displays.
-- Coefficient matrices stored by information-criterion path objects,
-  avoiding the need to refit models for path inspection.
-- Expanded documentation and tests for plotting and path inspection.
+### What's changed since 0.1.14
 
-These are **version 0.1.14 features**, not a claim of a newer release.
-See the package [changelog](R/cgdgarch/NEWS.md) for the full history.
+- Use `cgd_lambda_ic_path()` to generate a dyadic or logarithmic grid, fit every candidate, and select a lambda by BIC. Plot information criteria and coefficients from the same fitted path.
+- Use `cgd_garch(s = 0)` for pure ARCH models. Use `plot()` on diagnostic and VaR results.
+- The R help index lists one package overview under `cgdgarch-package`. Plot and print methods are described on the help pages for the functions that create their objects.
 
-### Explore and install
+### Installation
 
-| Resource | Location |
-|---|---|
-| Package overview, examples and API guide | [R/cgdgarch/README.md](R/cgdgarch/cgdgarch_README.md) |
-| Source code and `DESCRIPTION` | [R/cgdgarch/](R/cgdgarch/) |
-| Source release archive | [R/cgdgarch/cgdgarch.tar.gz](R/cgdgarch/cgdgarch.tar.gz) |
-
-To install the included source archive locally (with an appropriate
-R/C++ toolchain):
+In the local project layout, `cgdgarch_0.1.21.tar.gz` sits beside the `Github` folder. From the root of the GitHub checkout, run the following in R.
 
 ```r
-install.packages(
-  "R/cgdgarch/cgdgarch.tar.gz",
-  repos = NULL,
-  type = "source"
-)
+install.packages("Rcpp")  # if needed
+install.packages("../cgdgarch_0.1.21.tar.gz", repos = NULL, type = "source")
 library(cgdgarch)
-packageVersion("cgdgarch")
+packageVersion("cgdgarch")  # 0.1.21
 ```
 
-The path above is relative to the repository root. Alternatively, supply
-an absolute file path to the archive.
-
-### Main capabilities
-
-`cgdgarch` currently offers adaptive LASSO, SCAD, MCP, arctan, Laplace,
-and composite L1–Gaussian penalties; automatic lambda grids and
-information-criterion paths; time-ordered cross-validation; simulation
-and standardized-innovation diagnostics; comparisons with `rugarch` and
-`fGarch` (optional); and Gaussian conditional Value-at-Risk tools.
-
-Its estimation scope is **univariate Gaussian quasi-likelihood**.
-Non-Gaussian innovations and multivariate GARCH extensions are not part
-of version 0.1.14.
+If the 0.1.21 archive is stored elsewhere, pass its full path to `install.packages()`. The [archive bundled in this checkout](R/cgdgarch/cgdgarch.tar.gz) contains version 0.1.14.
 
 ## Maintainer
 
 **Muhammad Jaffri Mohd Nasir** — Universiti Malaysia Kelantan  
 [jaffri.mn@umk.edu.my](mailto:jaffri.mn@umk.edu.my)
-
-Formal package authorship and contributor roles are in
-[`R/cgdgarch/DESCRIPTION`](R/cgdgarch/DESCRIPTION).
