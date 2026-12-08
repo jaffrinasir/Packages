@@ -2,22 +2,22 @@
 
 `cgdgarch` fits univariate ARCH and GARCH models by coordinate gradient descent. Start with a candidate lag order and use a penalty to shrink lag coefficients and select a sparse model. Compiled Rcpp routines accelerate the fitting procedure. Set `use_cpp = FALSE` in `cgd_garch()` to use the R implementation.
 
-**Version documented** `0.1.21` · **License** GPL-3 · **Requires** R 4.1.0 or later, Rcpp, and a C++17 toolchain for source installation.
+**Version documented** `0.1.22` · **License** GPL-3 · **Requires** R 4.1.0 or later, Rcpp, and a C++17 toolchain for source installation.
 
 ## Installation
 
-Install the 0.1.21 source archive with `install.packages()`. In the local project layout the archive sits beside the `Github` folder, so these paths are relative to the root of the GitHub checkout.
+Download the [0.1.22 source archive](cgdgarch.tar.gz) to your R working directory, then run the following commands.
 
 ```r
 install.packages("Rcpp")  # if needed
-install.packages("../cgdgarch_0.1.21.tar.gz", repos = NULL, type = "source")
+install.packages("cgdgarch.tar.gz", repos = NULL, type = "source")
 library(cgdgarch)
-packageVersion("cgdgarch")  # 0.1.21
+packageVersion("cgdgarch")  # 0.1.22
 help("cgdgarch-package")
 vignette("cgdgarch-workflow", package = "cgdgarch")
 ```
 
-If the archive is stored elsewhere, supply its full path. On Windows, use the version of Rtools that matches your R installation. The [archive bundled in this checkout](cgdgarch.tar.gz) contains version 0.1.14.
+If the archive is stored elsewhere, supply its full path. On Windows, use the version of Rtools that matches your R installation.
 
 ## Model and estimation
 
@@ -98,10 +98,10 @@ Use `x_axis = "lambda"` on either path plot when an explicit grid includes zero.
 
 | Penalty | Constructor with defaults |
 |---|---|
-| Adaptive LASSO | `penalty_alasso(weights = NULL, gamma = 2)` |
-| SCAD | `penalty_scad(a = 3.7)` |
-| MCP | `penalty_mcp(gamma = 3)` |
-| Arctan | `penalty_arctan(scale = 0.1)` |
+| Adaptive least absolute shrinkage and selection operator (adaptive LASSO) | `penalty_alasso(weights = NULL, gamma = 2)` |
+| Smoothly clipped absolute deviation (SCAD) | `penalty_scad(a = 3.7)` |
+| Minimax concave penalty (MCP) | `penalty_mcp(gamma = 3)` |
+| Inverse tangent | `penalty_arctan(scale = 0.1)` |
 | Laplace | `penalty_laplace(scale = 0.5)` |
 | Composite L1–Gaussian | `penalty_clg(alpha = 0.7, kappa = 2)` |
 

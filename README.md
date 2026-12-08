@@ -6,7 +6,7 @@ A collection of open-source research and teaching packages in R, Python, and rel
 
 `cgdgarch` fits sparse univariate ARCH and GARCH models by coordinate gradient descent. It supports six penalties, automatic regularization grids, rolling-origin cross-validation, model diagnostics, and Gaussian conditional Value-at-Risk forecasts and backtests.
 
-**Latest local source release** `0.1.21` · **License** GPL-3 · **Requires** R 4.1.0 or later, Rcpp, and a C++17 toolchain for source installation.
+**Bundled source release** `0.1.22` · **License** GPL-3 · **Requires** R 4.1.0 or later, Rcpp, and a C++17 toolchain for source installation.
 
 [Read the cgdgarch guide and worked examples](R/cgdgarch/cgdgarch_README.md)
 
@@ -18,16 +18,16 @@ A collection of open-source research and teaching packages in R, Python, and rel
 
 ### Installation
 
-In the local project layout, `cgdgarch_0.1.21.tar.gz` sits beside the `Github` folder. From the root of the GitHub checkout, run the following in R.
+The [0.1.22 source archive](R/cgdgarch/cgdgarch.tar.gz) is included in this repository. With the repository root as your R working directory, run the following commands.
 
 ```r
 install.packages("Rcpp")  # if needed
-install.packages("../cgdgarch_0.1.21.tar.gz", repos = NULL, type = "source")
+install.packages("R/cgdgarch/cgdgarch.tar.gz", repos = NULL, type = "source")
 library(cgdgarch)
-packageVersion("cgdgarch")  # 0.1.21
+packageVersion("cgdgarch")  # 0.1.22
 ```
 
-If the 0.1.21 archive is stored elsewhere, pass its full path to `install.packages()`. The [archive bundled in this checkout](R/cgdgarch/cgdgarch.tar.gz) contains version 0.1.14.
+If you downloaded the archive separately, pass its full path to `install.packages()`. On Windows, use the version of Rtools that matches your R installation.
 
 ## Maintainer
 
